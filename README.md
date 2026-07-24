@@ -1,21 +1,21 @@
-#  Advanced PDF RAG Analyzer
+# RAG-Based Document Analyzer with Cross-Encoder Reranking
 
-An end-to-end Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents and ask natural language questions about their contents.
+An end-to-end Retrieval-Augmented Generation (RAG) application that enables users to upload PDF documents and ask natural language questions about their contents.
 
-The application extracts text from uploaded PDFs, converts the text into embeddings, stores them in a vector database, retrieves the most relevant information for a user's question, and uses an LLM to generate an answer.
+The application extracts text from uploaded PDFs, converts the text into vector embeddings, stores them in a vector database, retrieves the most relevant information for a user's query using semantic search, reranks the retrieved results using a Cross-Encoder model, and generates context-aware responses using an LLM.
 
 ---
 
 # Features
 
 - Upload one or multiple PDF documents
-- Ask questions about uploaded PDFs
+- Ask natural language questions about uploaded PDFs
 - Semantic search using vector embeddings
-- Cross Encoder reranking for better retrieval
+- Cross-Encoder reranking for improved retrieval accuracy
 - Conversation memory for follow-up questions
 - Streamlit-based chat interface
 - FastAPI backend
-- Modular project structure
+- Modular and scalable project structure
 
 ---
 
@@ -38,7 +38,7 @@ The application extracts text from uploaded PDFs, converts the text into embeddi
 
 # Project Architecture
 
-```
+```text
                          USER
                            │
                            ▼
@@ -124,13 +124,13 @@ Streamlit UI
 
 The user uploads one or more PDF documents using the Streamlit interface.
 
-The PDFs are sent to the FastAPI backend and saved on the server.
+The PDFs are sent to the FastAPI backend and stored for processing.
 
 ---
 
 ## 2. Text Extraction
 
-PyMuPDF extracts the text from each uploaded PDF.
+PyMuPDF extracts text from each uploaded PDF.
 
 ---
 
@@ -138,7 +138,7 @@ PyMuPDF extracts the text from each uploaded PDF.
 
 The extracted text is divided into smaller chunks using a custom chunking function.
 
-Chunking makes retrieval more accurate and keeps the context manageable.
+Chunking improves retrieval accuracy while keeping the context manageable for the language model.
 
 ---
 
@@ -146,7 +146,7 @@ Chunking makes retrieval more accurate and keeps the context manageable.
 
 Each chunk is converted into a dense vector embedding using the SentenceTransformer model:
 
-```
+```text
 all-MiniLM-L6-v2
 ```
 
@@ -156,7 +156,7 @@ These embeddings capture the semantic meaning of each chunk.
 
 ## 5. Vector Storage
 
-Each embedding, along with its corresponding chunk text, is stored in ChromaDB.
+Each embedding, along with its corresponding chunk text, is stored in ChromaDB for efficient semantic retrieval.
 
 ---
 
@@ -165,39 +165,39 @@ Each embedding, along with its corresponding chunk text, is stored in ChromaDB.
 When the user asks a question:
 
 - The question is converted into an embedding using the same SentenceTransformer model.
-- ChromaDB performs semantic search.
+- ChromaDB performs semantic similarity search.
 - The five most relevant chunks are retrieved.
 
 ---
 
 ## 7. Reranking
 
-A Cross Encoder model reranks the retrieved chunks and selects the most relevant ones.
+A Cross-Encoder model reranks the retrieved chunks and selects the most relevant results before passing them to the language model.
 
 ---
 
 ## 8. Prompt Construction
 
-The prompt is built using:
+The prompt is constructed using:
 
 - Conversation history
-- Retrieved chunks
+- Retrieved document chunks
 - Current user question
 
 ---
 
 ## 9. Answer Generation
 
-The prompt is sent to Groq's Llama 3.3 model, which generates the final answer.
+The prompt is sent to Groq's Llama 3.3 model, which generates the final response.
 
-The answer is returned to the Streamlit chat interface.
+The generated answer is returned to the Streamlit chat interface.
 
 ---
 
 # Folder Structure
 
-```
-advanced_pdf_rag/
+```text
+rag_based_document_analyzer/
 
 │
 
@@ -231,15 +231,15 @@ advanced_pdf_rag/
 
 ---
 
-# Author
+# Project Objectives
 
-Developed as a learning project to understand:
+This project was developed to gain hands-on experience with:
 
 - Retrieval-Augmented Generation (RAG)
 - Semantic Search
 - Vector Databases
-- Embeddings
-- Reranking
+- Embedding Models
+- Cross-Encoder Reranking
 - Prompt Engineering
 - FastAPI
 - Streamlit

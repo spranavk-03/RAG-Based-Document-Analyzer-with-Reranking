@@ -1,6 +1,6 @@
 # RAG-Based Document Analyzer with Cross-Encoder Reranking
 
-An end-to-end Retrieval-Augmented Generation (RAG) application that enables users to upload PDF documents and ask natural language questions about their contents.
+An end-to-end Retrieval-Augmented Generation application that enables users to upload PDF documents and ask natural language questions about their contents.
 
 The application extracts text from uploaded PDFs, converts the text into vector embeddings, stores them in a vector database, retrieves the most relevant information for a user's query using semantic search, reranks the retrieved results using a Cross-Encoder model, and generates context-aware responses using an LLM.
 
